@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma educativa interactiva y gamificada de Informática Básica EDU-151 para la Carrera de Educación en la Universidad La Salle Bolivia. Aprende Hardware y Software de forma práctica." />
+  <meta name="keywords" content="informática básica, hardware, software, Universidad La Salle Bolivia, EDU-151, educación, gamificación, tecnopedagogía" />
+  <meta name="author" content="Universidad La Salle Bolivia - Carrera de Educación" />
+  <meta property="og:title" content="Informática Básica: Hardware y Software | Universidad La Salle Bolivia" />
+  <meta property="og:description" content="Plataforma educativa gamificada para aprender Hardware y Software de forma interactiva y divertida." />
+  <meta property="og:type" content="website" />
+  <title>Informática Básica: Hardware y Software | EDU-151 | Universidad La Salle Bolivia</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <!-- Preconexión a Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     BARRA DE NAVEGACIÓN FIJA
+════════════════════════════════════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <!-- Logo y Marca -->
+    <div class="nav-brand">
+      <div class="nav-logo" aria-hidden="true">🎓</div>
+      <div class="nav-brand-text">
+        <div class="nav-title">EDU-151 · Informática Básica</div>
+        <div class="nav-subtitle">Universidad La Salle Bolivia</div>
+      </div>
+    </div>
+
+    <!-- Estadísticas en tiempo real -->
+    <div class="nav-stats" role="status" aria-label="Estadísticas de progreso">
+      <div class="nav-stat" title="Puntos de experiencia acumulados">
+        <span class="stat-icon">⚡</span>
+        <span id="navXp">0</span> XP
+      </div>
+      <div class="nav-stat" title="Nivel actual">
+        <span class="stat-icon">🏆</span>
+        Nv. <span id="navLevel">1</span>
+      </div>
+      <div class="nav-stat" title="Insignias obtenidas">
+        <span class="stat-icon">🎖️</span>
+        <span id="navBadgesCount">0</span>
+      </div>
+      <div class="nav-xp-bar" aria-hidden="true">
+        <div class="xp-bar-container">
+          <div class="xp-bar-fill" id="navXpFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="nav-controls">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Cambiar modo de pantalla" aria-label="Alternar modo oscuro/claro">🌙</button>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Menú de navegación" onclick="scrollToSection('heroSection')">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section class="hero" id="heroSection" aria-labelledby="heroTitle">
+  <!-- Fondo animado -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+  </div>
+
+  <div class="hero-inner container">
+    <!-- Contenido textual -->
+    <div class="hero-content">
+      <div class="hero-badge" aria-label="Código del curso y semestre">
+        <span>🎯</span> EDU-151 · Primer Semestre 2026
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">
+        Informática Básica:<br/>
+        <span class="highlight">Hardware y Software</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Aprende de forma interactiva cómo funciona una computadora desde sus componentes físicos hasta sus sistemas operativos.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-accent btn-lg" onclick="scrollToSection('learningMapSection')" id="startAdventureBtn" aria-label="Comenzar la aventura de aprendizaje">
+          🚀 Comenzar Aventura
+        </button>
+        <button class="btn btn-outline" onclick="scrollToSection('courseInfoSection')" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3)" aria-label="Ver información del curso">
+          📋 Ver el Curso
+        </button>
+      </div>
+
+      <!-- Barra de progreso global -->
+      <div class="hero-progress-block" aria-label="Progreso de aprendizaje">
+        <div class="hero-progress-label">
+          <span>⚡ Progreso de aprendizaje</span>
+          <span><span id="heroXpCount">0</span> XP</span>
+        </div>
+        <div class="hero-progress-bar" role="progressbar" aria-label="Barra de progreso" aria-valuemin="0" aria-valuemax="1000">
+          <div class="hero-progress-fill" id="heroProgressFill"></div>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" id="heroLevelCount">1</div>
+            <div class="hero-stat-label">Nivel</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" id="heroCompletedCount">0</div>
+            <div class="hero-stat-label">Niveles completados</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value">10</div>
+            <div class="hero-stat-label">Niveles totales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animación visual de computadora -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="computer-animation">
+        <div class="monitor-frame">
+          <div class="monitor-screen">
+            <div class="screen-code" aria-hidden="true">
+              <div class="code-line blue" style="animation-delay:0.2s">// 🖥️ Informática Básica EDU-151</div>
+              <div class="code-line green" style="animation-delay:0.6s">function explorePC() {</div>
+              <div class="code-line white" style="animation-delay:1.0s">&nbsp;&nbsp;const hardware = [</div>
+              <div class="code-line yellow" style="animation-delay:1.4s">&nbsp;&nbsp;&nbsp;&nbsp;"CPU", "RAM", "SSD",</div>
+              <div class="code-line yellow" style="animation-delay:1.8s">&nbsp;&nbsp;&nbsp;&nbsp;"GPU", "Placa Madre"</div>
+              <div class="code-line white" style="animation-delay:2.2s">&nbsp;&nbsp;];</div>
+              <div class="code-line purple" style="animation-delay:2.6s">&nbsp;&nbsp;return "¡Comencemos!";</div>
+              <div class="code-line green" style="animation-delay:3.0s">}</div>
+              <div class="code-line blue" style="animation-delay:3.4s">// ✅ Listo para aprender</div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor-stand"></div>
+        <div class="monitor-base"></div>
+
+        <!-- Chips flotantes -->
+        <div class="floating-chips">
+          <div class="chip chip-1">⚡ CPU 5GHz</div>
+          <div class="chip chip-2">🔋 16GB RAM</div>
+          <div class="chip chip-3">💾 1TB SSD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     PRESENTACIÓN DEL CURSO
+════════════════════════════════════════════════ -->
+<section class="course-info" id="courseInfoSection" aria-labelledby="courseInfoTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">📋 Información del Curso</div>
+      <h2 class="section-title" id="courseInfoTitle">Conoce tu Materia</h2>
+      <p class="section-subtitle">Datos generales del curso y objetivos de aprendizaje de la Unidad Temática 1.</p>
+    </div>
+
+    <!-- Tarjetas de metadatos del curso -->
+    <div class="course-cards-grid">
+      <div class="course-card fade-in stagger-1">
+        <div class="course-card-icon">🏛️</div>
+        <div class="course-card-label">Institución</div>
+        <div class="course-card-value">Universidad La Salle Bolivia</div>
+      </div>
+      <div class="course-card fade-in stagger-2">
+        <div class="course-card-icon">📚</div>
+        <div class="course-card-label">Carrera</div>
+        <div class="course-card-value">Educación</div>
+      </div>
+      <div class="course-card fade-in stagger-3">
+        <div class="course-card-icon">📅</div>
+        <div class="course-card-label">Semestre</div>
+        <div class="course-card-value">Primer Semestre</div>
+      </div>
+      <div class="course-card fade-in stagger-4">
+        <div class="course-card-icon">🔖</div>
+        <div class="course-card-label">Código</div>
+        <div class="course-card-value">EDU-151</div>
+      </div>
+      <div class="course-card fade-in stagger-5">
+        <div class="course-card-icon">🎯</div>
+        <div class="course-card-label">Unidad Temática</div>
+        <div class="course-card-value">Clasificación de Partes y Componentes</div>
+      </div>
+    </div>
+
+    <!-- Objetivos del tema -->
+    <div class="section-header" style="margin-top:3rem">
+      <h3 class="section-title" style="font-size:1.8rem">Objetivos de Aprendizaje</h3>
+    </div>
+    <div class="objectives-grid">
+      <div class="objective-item fade-in stagger-1">
+        <span class="objective-icon">🔩</span>
+        <div class="objective-text">
+          <strong>Identificar los componentes de hardware</strong>
+          <span>Reconocer y describir la función de cada parte física de una computadora (CPU, RAM, SSD, GPU, etc.)</span>
+        </div>
+      </div>
+      <div class="objective-item fade-in stagger-2">
+        <span class="objective-icon">💻</span>
+        <div class="objective-text">
+          <strong>Clasificar los tipos de software</strong>
+          <span>Distinguir entre software de sistema, de aplicación, utilitarios y herramientas educativas con ejemplos reales.</span>
+        </div>
+      </div>
+      <div class="objective-item fade-in stagger-3">
+        <span class="objective-icon">🔧</span>
+        <div class="objective-text">
+          <strong>Comprender el proceso de ensamblado</strong>
+          <span>Simular el armado y desarmado de una PC virtual, identificando el orden correcto de instalación de componentes.</span>
+        </div>
+      </div>
+      <div class="objective-item fade-in stagger-4">
+        <span class="objective-icon">🖥️</span>
+        <div class="objective-text">
+          <strong>Comparar sistemas operativos</strong>
+          <span>Analizar las ventajas, desventajas y características de Windows, Linux, macOS, Android e iOS.</span>
+        </div>
+      </div>
+      <div class="objective-item fade-in stagger-5">
+        <span class="objective-icon">🔍</span>
+        <div class="objective-text">
+          <strong>Diagnosticar problemas básicos</strong>
+          <span>Aplicar pasos de diagnóstico para resolver fallas técnicas comunes en equipos de cómputo.</span>
+        </div>
+      </div>
+      <div class="objective-item fade-in stagger-1">
+        <span class="objective-icon">🌐</span>
+        <div class="objective-text">
+          <strong>Valorar la tecnología en educación</strong>
+          <span>Reflexionar sobre el rol de las TICs y la informática básica en los procesos de enseñanza-aprendizaje modernos.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     MAPA DE APRENDIZAJE GAMIFICADO
+════════════════════════════════════════════════ -->
+<section class="learning-map" id="learningMapSection" aria-labelledby="learningMapTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🗺️ Mapa de Aprendizaje</div>
+      <h2 class="section-title" id="learningMapTitle">Tu Camino de Aprendizaje</h2>
+      <p class="section-subtitle">Completa cada nivel en orden para desbloquear insignias y acumular XP. ¡Cada nivel te acerca a ser un experto!</p>
+    </div>
+
+    <div class="map-path" id="levelMapContainer" role="list" aria-label="Mapa de niveles de aprendizaje">
+      <div class="map-connector" aria-hidden="true"></div>
+      <div id="levelMap" role="list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     MÓDULO HARDWARE - FLIP CARDS
+════════════════════════════════════════════════ -->
+<section class="hardware-module" id="hardwareSection" aria-labelledby="hardwareTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🔩 Módulo 1: Hardware</div>
+      <h2 class="section-title" id="hardwareTitle">Componentes de Hardware</h2>
+      <p class="section-subtitle">Haz clic o pasa el cursor sobre cada tarjeta para descubrir la función de cada componente físico de la computadora.</p>
+    </div>
+
+    <div class="flip-cards-grid" id="hardwareGrid" role="list" aria-label="Tarjetas de componentes de hardware"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     MÓDULO SOFTWARE
+════════════════════════════════════════════════ -->
+<section class="software-module" id="softwareSection" aria-labelledby="softwareTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">💻 Módulo 2: Software</div>
+      <h2 class="section-title" id="softwareTitle">Clasificación del Software</h2>
+      <p class="section-subtitle">Explora las categorías de software y conoce las herramientas más utilizadas en educación y en el ámbito tecnológico.</p>
+    </div>
+
+    <!-- Pestañas de navegación -->
+    <div class="software-tabs" role="tablist" aria-label="Categorías de software">
+      <button class="sw-tab active" id="tab_sistema" role="tab" aria-selected="true" aria-controls="sw_sistema" onclick="switchSoftwareTab('sistema')">⚙️ Software de Sistema</button>
+      <button class="sw-tab" id="tab_aplicacion" role="tab" aria-selected="false" aria-controls="sw_aplicacion" onclick="switchSoftwareTab('aplicacion')">📱 Software de Aplicación</button>
+      <button class="sw-tab" id="tab_utilitarios" role="tab" aria-selected="false" aria-controls="sw_utilitarios" onclick="switchSoftwareTab('utilitarios')">🔧 Utilitarios y Seguridad</button>
+    </div>
+
+    <div class="software-panel active" id="sw_sistema" role="tabpanel" aria-labelledby="tab_sistema">
+      <div class="software-grid"></div>
+    </div>
+    <div class="software-panel" id="sw_aplicacion" role="tabpanel" aria-labelledby="tab_aplicacion">
+      <div class="software-grid"></div>
+    </div>
+    <div class="software-panel" id="sw_utilitarios" role="tabpanel" aria-labelledby="tab_utilitarios">
+      <div class="software-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     SIMULADOR ARMADO DE PC
+════════════════════════════════════════════════ -->
+<section class="pc-builder" id="pcBuilderSection" aria-labelledby="pcBuilderTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🔧 Módulo 3: Simulador</div>
+      <h2 class="section-title" id="pcBuilderTitle">¡Arma tu PC!</h2>
+      <p class="section-subtitle">Arrastra los componentes al gabinete o haz clic en cada pieza para ensamblar tu computadora virtual. ¡Gana puntos con cada componente instalado correctamente!</p>
+    </div>
+
+    <div class="builder-interface" role="application" aria-label="Simulador de ensamblado de PC">
+      <!-- Panel de piezas disponibles -->
+      <div class="builder-parts-panel">
+        <div class="parts-panel-title">📦 Componentes disponibles</div>
+        <div id="partsPanel" role="list" aria-label="Lista de componentes disponibles"></div>
+      </div>
+
+      <!-- Área de trabajo / Gabinete virtual -->
+      <div class="builder-workspace">
+        <div class="builder-score-bar">
+          <div>
+            <span style="font-size:0.8rem;color:var(--text-muted)">PUNTUACIÓN</span>
+            <div class="builder-score">⚡ <span id="builderScore">0</span> pts</div>
+          </div>
+          <div class="builder-message" id="builderMessage">⬇️ Arrastra o haz clic en los componentes para instalarlos...</div>
+        </div>
+
+        <div class="pc-cabinet" id="pcCabinet" role="region" aria-label="Gabinete de PC virtual" aria-dropeffect="move">
+          <div class="cabinet-label" id="cabinetLabel">
+            🖥️ GABINETE DE PC<br/>
+            <span style="font-size:0.7rem">Arrastra las piezas aquí para ensamblar tu PC</span>
+          </div>
+        </div>
+
+        <div class="builder-controls">
+          <button class="btn btn-outline" onclick="resetPCBuilder()" id="resetBuilderBtn" aria-label="Reiniciar simulador de PC">
+            🔄 Reiniciar
+          </button>
+          <button class="btn btn-primary" onclick="scrollToSection('badgesSection')" id="viewBadgesBtn" aria-label="Ver mis insignias">
+            🎖️ Ver Insignias
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     SISTEMAS OPERATIVOS
+════════════════════════════════════════════════ -->
+<section class="os-section" id="osSection" aria-labelledby="osTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🖥️ Módulo 4: Sistemas Operativos</div>
+      <h2 class="section-title" id="osTitle">Comparativa de Sistemas Operativos</h2>
+      <p class="section-subtitle">Haz clic en cada sistema operativo para ver su análisis completo de ventajas, desventajas y características principales.</p>
+    </div>
+
+    <div class="os-grid" id="osGrid" role="list" aria-label="Sistemas operativos para comparar"></div>
+    <div class="os-detail-panel" id="osDetailPanel" role="region" aria-label="Detalle del sistema operativo seleccionado" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     LABORATORIO DE SOLUCIÓN DE PROBLEMAS
+════════════════════════════════════════════════ -->
+<section class="lab-section" id="labSection" aria-labelledby="labTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🔍 Módulo 5: Laboratorio</div>
+      <h2 class="section-title" id="labTitle">Laboratorio de Soporte Técnico</h2>
+      <p class="section-subtitle">¡Ponte en el rol de técnico! Lee cada escenario y selecciona la solución más adecuada. La respuesta correcta suma XP.</p>
+    </div>
+
+    <div class="lab-cases-grid" id="labCasesGrid" role="list" aria-label="Casos de soporte técnico"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     QUIZ GAMIFICADO
+════════════════════════════════════════════════ -->
+<section class="quiz-section" id="quizSection" aria-labelledby="quizTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🧠 Módulo 6: Quiz</div>
+      <h2 class="section-title" id="quizTitle">Quiz Gamificado</h2>
+      <p class="section-subtitle">Pon a prueba tus conocimientos con 8 preguntas de opción múltiple. Tienes 25 segundos por pregunta. ¡Cada acierto suma XP!</p>
+    </div>
+
+    <div class="quiz-container" role="main" aria-label="Quiz interactivo de Informática Básica">
+      <!-- Encabezado del quiz -->
+      <div class="quiz-header">
+        <div class="quiz-progress-row">
+          <span class="quiz-counter" id="quizCounter" aria-live="polite">1 / 8</span>
+          <div class="quiz-timer" id="quizTimer" role="timer" aria-label="Tiempo restante">
+            ⏱️ <span id="quizTimerCount">25</span>s
+          </div>
+        </div>
+        <div class="quiz-progress-bar" role="progressbar" aria-label="Progreso del quiz" aria-valuemin="0" aria-valuemax="100">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+        </div>
+        <div class="quiz-score-display" id="quizScoreDisplay" aria-live="polite">Puntuación: 0 XP</div>
+      </div>
+
+      <!-- Pantalla de inicio del quiz -->
+      <div id="quizStartScreen" style="padding:40px;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:16px;">🧠</div>
+        <h3 style="font-size:1.4rem;margin-bottom:8px;">¿Listo para el desafío?</h3>
+        <p style="color:var(--text-muted);margin-bottom:24px;font-size:0.95rem;">8 preguntas · 25 segundos por pregunta · Respuestas mezcladas</p>
+        <button class="btn btn-primary btn-lg" id="quizStartBtn" onclick="startQuiz()" aria-label="Comenzar el quiz">
+          🚀 Comenzar Quiz
+        </button>
+      </div>
+
+      <!-- Cuerpo del quiz -->
+      <div class="quiz-body" id="quizBody" style="display:none;">
+        <div class="quiz-question" id="quizQuestion" aria-live="polite">Cargando pregunta...</div>
+        <div class="quiz-options" id="quizOptions" role="radiogroup" aria-label="Opciones de respuesta"></div>
+        <div class="quiz-feedback" id="quizFeedback" role="alert" aria-live="assertive"></div>
+      </div>
+
+      <!-- Footer con botón siguiente -->
+      <div class="quiz-footer" id="quizFooter" style="display:none;">
+        <button class="btn btn-primary" onclick="nextQuizQuestion()" id="nextQuestionBtn" aria-label="Siguiente pregunta">
+          Siguiente ➡️
+        </button>
+      </div>
+
+      <!-- Resultados -->
+      <div class="quiz-results" id="quizResults" role="region" aria-label="Resultados del quiz" aria-live="polite">
+        <div class="result-score-circle">
+          <div class="result-score-number" id="resultScoreNum">0%</div>
+          <div class="result-score-label">Aciertos</div>
+        </div>
+        <h3 class="result-title" id="resultTitle">¡Quiz completado!</h3>
+        <p class="result-subtitle" id="resultSubtitle">Revisa tu resultado.</p>
+
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;">
+          <button class="btn btn-primary" onclick="retryQuiz()" id="retryQuizBtn" aria-label="Volver a intentar el quiz">🔄 Intentar de nuevo</button>
+          <button class="btn btn-accent" onclick="scrollToSection('badgesSection')" aria-label="Ver insignias">🎖️ Ver Insignias</button>
+        </div>
+
+        <div class="quiz-ranking">
+          <div class="ranking-title">🏆 Tu historial de resultados</div>
+          <div class="ranking-list" id="rankingList" role="list" aria-label="Historial de puntuaciones del quiz"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     INSIGNIAS
+════════════════════════════════════════════════ -->
+<section class="badges-section" id="badgesSection" aria-labelledby="badgesTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🎖️ Logros</div>
+      <h2 class="section-title" id="badgesTitle">Tus Insignias</h2>
+      <p class="section-subtitle">Desbloquea insignias completando actividades, módulos y el quiz. ¡Colecciónalas todas para demostrar tu dominio!</p>
+    </div>
+
+    <div class="badges-grid" id="badgesGrid" role="list" aria-label="Colección de insignias"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     PANEL DE ESTADÍSTICAS
+════════════════════════════════════════════════ -->
+<section class="stats-section" id="statsSection" aria-labelledby="statsTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">📊 Progreso Personal</div>
+      <h2 class="section-title" id="statsTitle">Panel de Estadísticas</h2>
+      <p class="section-subtitle">Tu progreso se guarda automáticamente en el navegador. Aquí puedes ver tu rendimiento completo.</p>
+    </div>
+
+    <div class="stats-dashboard" role="region" aria-label="Panel de estadísticas de aprendizaje">
+      <!-- Tarjeta de perfil / nivel -->
+      <div class="stats-main-card">
+        <div class="stats-level-ring" id="statsRing" role="img" aria-label="Anillo de nivel">
+          <div class="stats-level-num" id="statsLevel">1</div>
+          <div class="stats-level-label">NIVEL</div>
+        </div>
+        <div class="stats-name">Estudiante EDU-151</div>
+        <div class="stats-title">Carrera de Educación</div>
+        <div class="stats-xp-bar" role="progressbar" aria-label="Barra de XP" aria-valuemin="0" aria-valuemax="100">
+          <div class="stats-xp-fill" id="statsXpFill" style="width:0%"></div>
+        </div>
+        <div class="stats-xp-text" id="statsXpText" aria-live="polite">0 / 200 XP para siguiente nivel</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+          <button class="btn btn-outline" style="font-size:0.8rem;padding:8px 16px;color:white;border-color:rgba(255,255,255,0.3)" onclick="resetState()" aria-label="Reiniciar progreso">🔄 Reiniciar</button>
+          <button class="btn btn-accent" style="font-size:0.8rem;padding:8px 16px" onclick="openCertModal()" aria-label="Obtener certificado">🎓 Certificado</button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de estadísticas -->
+      <div class="stats-right">
+        <div class="stat-card fade-in stagger-1">
+          <div class="stat-card-icon">⚡</div>
+          <div class="stat-card-value" id="statsXp">0</div>
+          <div class="stat-card-label">XP Totales</div>
+          <div class="stat-card-sub">Puntos de experiencia</div>
+        </div>
+        <div class="stat-card fade-in stagger-2">
+          <div class="stat-card-icon">📈</div>
+          <div class="stat-card-value" id="statsPct">0%</div>
+          <div class="stat-card-label">Progreso General</div>
+          <div class="stat-card-sub">Del total del curso</div>
+        </div>
+        <div class="stat-card fade-in stagger-3">
+          <div class="stat-card-icon">🎖️</div>
+          <div class="stat-card-value" id="statsBadges">0</div>
+          <div class="stat-card-label">Insignias Ganadas</div>
+          <div class="stat-card-sub">De 6 disponibles</div>
+        </div>
+        <div class="stat-card fade-in stagger-4">
+          <div class="stat-card-icon">🗺️</div>
+          <div class="stat-card-value" id="statsCompleted">0/10</div>
+          <div class="stat-card-label">Niveles Completados</div>
+          <div class="stat-card-sub">Mapa de aprendizaje</div>
+        </div>
+        <div class="stat-card fade-in stagger-1">
+          <div class="stat-card-icon">⏱️</div>
+          <div class="stat-card-value" id="statsTime">0</div>
+          <div class="stat-card-label">Minutos de Estudio</div>
+          <div class="stat-card-sub">Tiempo en la plataforma</div>
+        </div>
+        <div class="stat-card fade-in stagger-2">
+          <div class="stat-card-icon">🧠</div>
+          <div class="stat-card-value">EDU-151</div>
+          <div class="stat-card-label">Código de Materia</div>
+          <div class="stat-card-sub">Informática Básica</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     TUTOR INTELIGENTE IA
+════════════════════════════════════════════════ -->
+<section class="ai-tutor-section" id="aiTutorSection" aria-labelledby="aiTutorTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">🤖 Tecnología Educativa</div>
+      <h2 class="section-title" id="aiTutorTitle">Asistente Inteligente de Informática</h2>
+      <p class="section-subtitle">Tu tutor virtual disponible para responder dudas sobre hardware, software y cualquier tema de la materia.</p>
+    </div>
+
+    <div class="ai-tutor-wrapper">
+      <div class="ai-tutor-header">
+        <div class="ai-avatar" aria-hidden="true">🤖</div>
+        <div>
+          <div class="ai-tutor-name">InforBot - Asistente EDU-151</div>
+          <div class="ai-tutor-status">
+            <span class="ai-status-dot" aria-hidden="true"></span>
+            En línea · Agente Inteligente n8n
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-iframe-container" id="aiIframeContainer" role="region" aria-label="Contenedor del asistente de inteligencia artificial" style="display: block; padding: 0; min-height: 550px;">
+        <!-- El chatbot de n8n se renderizará aquí dinámicamente -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     BIBLIOTECA DE RECURSOS EDUCATIVOS
+════════════════════════════════════════════════ -->
+<section class="resources-section" id="resourcesSection" aria-labelledby="resourcesTitle">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-label">📚 Biblioteca</div>
+      <h2 class="section-title" id="resourcesTitle">Recursos Educativos</h2>
+      <p class="section-subtitle">Accede a guías PDF, videos tutoriales, infografías y herramientas online para profundizar tu aprendizaje.</p>
+    </div>
+
+    <div class="resources-grid" id="resourcesGrid" role="list" aria-label="Biblioteca de recursos educativos"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     SECCIÓN FINAL - MISIÓN COMPLETA
+════════════════════════════════════════════════ -->
+<section class="finale-section" id="finaleSection" aria-labelledby="finaleTitle">
+  <div class="container">
+    <div class="finale-inner">
+      <span class="finale-badge" aria-hidden="true">🏆</span>
+      <h2 class="finale-title" id="finaleTitle">¡Felicidades, Explorador Digital!</h2>
+      <p class="finale-subtitle">
+        Has recorrido el camino completo de la Informática Básica. ¡Descarga tu certificado simbólico y comparte tu logro! El conocimiento adquirido en este módulo es la base de tu formación tecnopedagógica.
+      </p>
+      <div class="finale-actions">
+        <button class="btn btn-gold btn-lg" onclick="openCertModal()" id="downloadCertBtn" aria-label="Descargar certificado de completación">
+          🎓 Finalizar Misión
+        </button>
+        <button class="btn btn-outline" onclick="scrollToSection('learningMapSection')" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3)" aria-label="Volver al mapa de aprendizaje">
+          🗺️ Ver mi Progreso
+        </button>
+        <button class="btn btn-outline" onclick="scrollToSection('quizSection')" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3)" aria-label="Realizar el quiz nuevamente">
+          🧠 Repetir Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-logo">🎓 EDU-151</div>
+    <p class="footer-text">Informática Básica: Hardware y Software · Carrera de Educación · Universidad La Salle Bolivia</p>
+    <p class="footer-code">Unidad Temática 1: Clasificación de Partes y Componentes · Proyecto Académico de Maestría en Tecnopedagogía</p>
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">© 2026 Universidad La Salle Bolivia · Desarrollado con HTML5, CSS3 y JavaScript Vanilla</p>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     MODAL DE CERTIFICADO
+════════════════════════════════════════════════ -->
+<div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+  <div class="cert-modal-inner">
+    <div class="cert-modal-header">
+      <span class="cert-modal-title" id="certModalTitle">🎓 Generar Certificado de Completación</span>
+      <button class="cert-close-btn" onclick="closeCertModal()" aria-label="Cerrar modal de certificado">✕</button>
+    </div>
+    <div class="cert-form-area">
+      <label for="certName">Tu nombre completo (aparecerá en el certificado):</label>
+      <input type="text" id="certName" placeholder="Ej: María Elena Condori Mamani" maxlength="60" aria-required="true" />
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="generateCertificate()" id="generateCertBtn" aria-label="Generar el certificado">🎨 Generar Certificado</button>
+      </div>
+    </div>
+    <div class="cert-canvas-area">
+      <canvas id="certCanvas" width="900" height="620" style="max-width:100%;border-radius:8px;" aria-label="Vista previa del certificado"></canvas>
+      <div class="cert-actions">
+        <button class="btn btn-gold" onclick="downloadCertificate()" id="certDownloadBtn" aria-label="Descargar certificado como imagen PNG">📥 Descargar PNG</button>
+        <button class="btn btn-outline" onclick="closeCertModal()" aria-label="Cerrar el modal">✕ Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CONTENEDOR DE NOTIFICACIONES TOAST
+════════════════════════════════════════════════ -->
+<div class="toast-container" id="toastContainer" role="region" aria-label="Notificaciones" aria-live="polite"></div>
+
+<!-- ════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════ -->
+<script>
+  // Inicialización inline: abrir el primer tab de software al cargar
+  window.addEventListener('load', () => {
+    // Disparar tab inicial de software
+    const tabSistema = document.getElementById('tab_sistema');
+    const panelSistema = document.getElementById('sw_sistema');
+    if (tabSistema && panelSistema) {
+      tabSistema.classList.add('active');
+      panelSistema.classList.add('active');
+    }
+
+    // Mostrar footer del quiz cuando se responde (manejado desde script.js)
+    const nextBtn = document.getElementById('nextQuestionBtn');
+    if (nextBtn) {
+      document.addEventListener('quizAnswered', () => {
+        document.getElementById('quizFooter').style.display = 'flex';
+      });
+    }
+  });
+</script>
+<script src="js/script.js"></script>
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+  createChat({
+    webhookUrl: 'https://ncondori.app.n8n.cloud/webhook/d128b500-63bc-419e-9d1e-5e984eca608b/chat',
+    target: '#aiIframeContainer',
+    mode: 'inline',
+  });
+</script>
+
+</body>
+</html>
